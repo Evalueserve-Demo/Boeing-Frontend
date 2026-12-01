@@ -1,0 +1,17 @@
+# Dashboard ticket insights
+- [x] Add Docker support for deploying the frontend to an AWS container (image execution unverified: Docker is unavailable here).
+- [x] Replace intervention chart with six ticket totals.
+- [x] Add identifier-count and location percentage graphs.
+- [x] Verify calculations and dashboard display on desktop and mobile.
+- [x] Remove Mails, Identifier valid, and Multiple invoices rows from Ticket insights.
+- [x] Rename Guardrail blocked to Spam.
+- [x] Show payment-related count and percentage in Automation overview.
+- [x] Remove the Payment outcomes graph and verify the dashboard.
+- [x] Remove sample-data text from the dashboard.
+- [x] Convert identifier locations to a chart.
+- [x] Remove Updated timestamps everywhere.
+- [x] Convert Identifiers found to a bar chart.
+- [x] Replace approval Investigation logs with Investigation Summary.
+- [x] Open conversation emails on click with message-specific content and attachments.
+- [x] Connect Dashboard "Latest" to the SigV4-signed backend via /api/dashboard/summary (live call unverified: needs BACKEND_API_URL + AWS access).
+- [x] Map Latest to /api/latest and All to /api/summary with endpoint-routing tests (live AWS verification requires backend configuration and credentials).

@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-28",
+  "generated_at": "2026-11-28T14:22:05Z",
+  "totals": {
+    "mails": 8,
+    "payment_related": 6,
+    "picked_up": 4,
+    "guardrail_blocked": 1,
+    "identifier_valid": 3,
+    "multiple_invoices": 1
+  },
+  "by_hour": [
+    { "hour": 7, "mails": 1 },
+    { "hour": 8, "mails": 2 },
+    { "hour": 9, "mails": 3 },
+    { "hour": 12, "mails": 1 },
+    { "hour": 14, "mails": 1 }
+  ],
+  "not_picked_reasons": [
+    { "reason": "picked up", "count": 4 },
+    { "reason": "not payment related", "count": 2 },
+    { "reason": "other request type", "count": 1 },
+    { "reason": "confidence below 4", "count": 1 }
+  ],
+  "identifiers_found": [
+    { "ids": 0, "mails": 2 },
+    { "ids": 1, "mails": 2 },
+    { "ids": 2, "mails": 4 }
+  ],
+  "found_in": [
+    { "location": "EMAIL_BODY", "occurrences": 6 },
+    { "location": "EMAIL_SUBJECT", "occurrences": 3 }
+  ],
+  "confidence": [
+    { "score": 2, "mails": 1 },
+    { "score": 7, "mails": 2 },
+    { "score": 8, "mails": 1 },
+    { "score": 9, "mails": 1 },
+    { "score": 10, "mails": 3 }
+  ],
+  "classification_seconds": {
+    "p50": 5.12,
+    "p90": 6.84,
+    "max": 8.21
+  }
+}
