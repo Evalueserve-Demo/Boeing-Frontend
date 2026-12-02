@@ -9,7 +9,7 @@ import type { HealthMetric, KpiMetric, TicketInsights } from "@/types/dashboard"
 
 export const DASHBOARD_ENDPOINT = "/dashboard/summary";
 
-export interface DashboardApiResponse {
+export interface DashboardSummaryItem {
   date: string;
   generated_at: string;
   totals: TicketInsights["totals"];
@@ -24,6 +24,12 @@ export interface DashboardApiResponse {
   failure_rate?: number; // 0–100
 }
 
+// Latest is flat; All contains the authoritative aggregate and daily reports.
+export type DashboardApiResponse = DashboardSummaryItem | {
+  all: DashboardSummaryItem;
+  days?: DashboardSummaryItem[];
+};
+
 export interface DashboardData {
   updatedAt: string;
   overview: { items: KpiMetric[] };
@@ -35,7 +41,8 @@ const NA = "—";
 const secs = (s?: number) => (s === undefined ? NA : `${s.toFixed(1)}s`);
 const pct = (v?: number) => (v === undefined ? NA : `${v.toFixed(1)}%`);
 
-export function mapDashboardResponse(r: DashboardApiResponse): DashboardData {
+export function mapDashboardResponse(response: DashboardApiResponse): DashboardData {
+  const r = "all" in response ? response.all : response;
   const cs = r.classification_seconds;
   return {
     updatedAt: r.generated_at,
@@ -43,7 +50,7 @@ export function mapDashboardResponse(r: DashboardApiResponse): DashboardData {
       items: [
         {
           id: "received", label: "Emails Received", value: r.totals.mails.toLocaleString(),
-          description: "All emails arriving in the selected period.", context: `Report date ${r.date}`, contextTone: "primary",
+          description: "All emails arriving in the selected period.", context: r.date === "all" ? "All reporting days" : `Report date ${r.date}`, contextTone: "primary",
           help: { title: "Emails Received", meaning: "Count of emails received.", why: "Volume baseline for every other metric.", formula: "totals.mails", source: "Dashboard API" },
         },
         {

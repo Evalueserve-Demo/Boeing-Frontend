@@ -52,10 +52,18 @@ describe("dashboard AWS endpoint selection", () => {
     expect(mocks.request).toHaveBeenCalledExactlyOnceWith("/api/latest");
   });
 
-  it.each(["latest", "all"])("keeps sample fallback for %s when unconfigured", async (range) => {
+  it.each(["latest", "all"])("keeps range-specific sample fallback for %s when unconfigured", async (range) => {
     mocks.configured.mockReturnValue(false);
     const response = await get(range);
     expect(mocks.request).not.toHaveBeenCalled();
     expect(response.headers.get("X-Data-Source")).toBe("sample");
+    const body = await response.json();
+    if (range === "all") {
+      expect(body.all.totals.mails).toBe(9);
+      expect(body.days).toHaveLength(2);
+    } else {
+      expect(body.totals.mails).toBe(5);
+      expect(body.date).toBe("2026-12-02");
+    }
   });
 });

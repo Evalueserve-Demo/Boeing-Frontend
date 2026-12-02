@@ -2,6 +2,7 @@ import type { AxiosAdapter, AxiosResponse, InternalAxiosRequestConfig } from "ax
 import { AxiosError } from "axios";
 import * as data from "./data/dashboard";
 import summary from "./data/dashboard-summary.json";
+import allSummary from "./data/dashboard-all.json";
 import { handleApprovals, MockHttpError } from "./approvals-handler";
 import { handleMailbox } from "./mailbox-handler";
 
@@ -24,7 +25,7 @@ const routes: Record<string, { handler: Handler; empty: () => unknown }> = {
   },
   "/dashboard/payments": { handler: () => withMeta(data.payments), empty: () => withMeta({ total: 0, outcomes: [] }) },
   "/dashboard/summary": {
-    handler: () => summary,
+    handler: (p) => p["range"] === "all" ? allSummary : summary,
     empty: () => ({ ...summary, totals: { mails: 0, payment_related: 0, picked_up: 0, guardrail_blocked: 0, identifier_valid: 0, multiple_invoices: 0 }, identifiers_found: [], found_in: [] }),
   },
   "/dashboard/ticket-insights": {

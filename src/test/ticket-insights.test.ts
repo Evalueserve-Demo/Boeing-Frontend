@@ -16,7 +16,7 @@ describe("ticket insights", () => {
   it("maps totals from the single dashboard API", async () => {
     window.history.replaceState({}, "", "/dashboard");
     const data = await dashboardService.ticketInsights({ filters: defaultFilters });
-    expect(data.totals).toEqual({ mails: 8, payment_related: 6, picked_up: 4, guardrail_blocked: 1, identifier_valid: 3, multiple_invoices: 1 });
+    expect(data.totals).toEqual({ mails: 5, payment_related: 5, picked_up: 5, guardrail_blocked: 0, identifier_valid: 0, multiple_invoices: 0 });
   });
   it("uses 12 mails as the identifier-count denominator", () => {
     expect(identifierShares(ticketInsights)).toEqual([

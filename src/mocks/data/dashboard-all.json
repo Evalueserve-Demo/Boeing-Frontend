@@ -1,0 +1,246 @@
+{
+  "all": {
+    "date": "all",
+    "generated_at": "2026-12-02T13:02:36+00:00",
+    "totals": {
+      "mails": 9,
+      "payment_related": 9,
+      "picked_up": 9,
+      "guardrail_blocked": 0,
+      "identifier_valid": 4,
+      "multiple_invoices": 0
+    },
+    "by_hour": [
+      {
+        "hour": 9,
+        "mails": 1
+      },
+      {
+        "hour": 10,
+        "mails": 1
+      },
+      {
+        "hour": 13,
+        "mails": 3
+      },
+      {
+        "hour": 18,
+        "mails": 1
+      },
+      {
+        "hour": 21,
+        "mails": 1
+      },
+      {
+        "hour": 22,
+        "mails": 1
+      },
+      {
+        "hour": 23,
+        "mails": 1
+      }
+    ],
+    "not_picked_reasons": [
+      {
+        "reason": "picked up",
+        "count": 8
+      },
+      {
+        "reason": "other request type",
+        "count": 1
+      }
+    ],
+    "identifiers_found": [
+      {
+        "ids": 0,
+        "mails": 5
+      },
+      {
+        "ids": 1,
+        "mails": 0
+      },
+      {
+        "ids": 2,
+        "mails": 4
+      }
+    ],
+    "found_in": [
+      {
+        "location": "EMAIL_BODY",
+        "occurrences": 6
+      },
+      {
+        "location": "EMAIL_SUBJECT",
+        "occurrences": 3
+      },
+      {
+        "location": "ATTACHMENT",
+        "occurrences": 1
+      }
+    ],
+    "confidence": [
+      {
+        "score": 9,
+        "mails": 3
+      },
+      {
+        "score": 10,
+        "mails": 6
+      }
+    ],
+    "classification_seconds": {
+      "p50": 5.08,
+      "p90": 8.79,
+      "max": 25.33
+    }
+  },
+  "days": [
+    {
+      "date": "2026-11-30",
+      "generated_at": "2026-12-02T13:02:36+00:00",
+      "totals": {
+        "mails": 4,
+        "payment_related": 4,
+        "picked_up": 4,
+        "guardrail_blocked": 0,
+        "identifier_valid": 4,
+        "multiple_invoices": 0
+      },
+      "by_hour": [
+        {
+          "hour": 18,
+          "mails": 1
+        },
+        {
+          "hour": 21,
+          "mails": 1
+        },
+        {
+          "hour": 22,
+          "mails": 1
+        },
+        {
+          "hour": 23,
+          "mails": 1
+        }
+      ],
+      "not_picked_reasons": [
+        {
+          "reason": "picked up",
+          "count": 4
+        }
+      ],
+      "identifiers_found": [
+        {
+          "ids": 0,
+          "mails": 0
+        },
+        {
+          "ids": 1,
+          "mails": 0
+        },
+        {
+          "ids": 2,
+          "mails": 4
+        }
+      ],
+      "found_in": [
+        {
+          "location": "EMAIL_BODY",
+          "occurrences": 4
+        }
+      ],
+      "confidence": [
+        {
+          "score": 10,
+          "mails": 4
+        }
+      ],
+      "classification_seconds": {
+        "p50": 5.08,
+        "p90": 5.08,
+        "max": 5.08
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "generated_at": "2026-12-02T13:02:36+00:00",
+      "totals": {
+        "mails": 5,
+        "payment_related": 5,
+        "picked_up": 5,
+        "guardrail_blocked": 0,
+        "identifier_valid": 0,
+        "multiple_invoices": 0
+      },
+      "by_hour": [
+        {
+          "hour": 9,
+          "mails": 1
+        },
+        {
+          "hour": 10,
+          "mails": 1
+        },
+        {
+          "hour": 13,
+          "mails": 3
+        }
+      ],
+      "not_picked_reasons": [
+        {
+          "reason": "picked up",
+          "count": 4
+        },
+        {
+          "reason": "other request type",
+          "count": 1
+        }
+      ],
+      "identifiers_found": [
+        {
+          "ids": 0,
+          "mails": 5
+        },
+        {
+          "ids": 1,
+          "mails": 0
+        },
+        {
+          "ids": 2,
+          "mails": 0
+        }
+      ],
+      "found_in": [
+        {
+          "location": "EMAIL_SUBJECT",
+          "occurrences": 3
+        },
+        {
+          "location": "EMAIL_BODY",
+          "occurrences": 2
+        },
+        {
+          "location": "ATTACHMENT",
+          "occurrences": 1
+        }
+      ],
+      "confidence": [
+        {
+          "score": 9,
+          "mails": 3
+        },
+        {
+          "score": 10,
+          "mails": 2
+        }
+      ],
+      "classification_seconds": {
+        "p50": 5.57,
+        "p90": 25.33,
+        "max": 25.33
+      }
+    }
+  ]
+}
+ 

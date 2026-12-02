@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import fallback from "@/mocks/data/dashboard-summary.json";
+import allFallback from "@/mocks/data/dashboard-all.json";
 
 // Fixed allowlisted paths: this route is not a general proxy.
 const BACKEND_PATHS = { latest: "/api/latest", all: "/api/summary" } as const;
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/api/dashboard/summary")({
         const { backendConfigured, backendRequest, BackendError } = await import("@/lib/aws/sigv4.server");
         // Unconfigured environments keep the sample data for either range.
         if (!backendConfigured()) {
-          return Response.json(fallback, { headers: { "X-Data-Source": "sample", "Cache-Control": "no-store" } });
+          return Response.json(range === "all" ? allFallback : fallback, { headers: { "X-Data-Source": "sample", "Cache-Control": "no-store" } });
         }
         try {
           const data = await backendRequest<unknown>(BACKEND_PATHS[range]);
