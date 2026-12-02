@@ -16,6 +16,7 @@
   },
   "overrides": {
     "rolldown": "1.2.1",
+    "vite": "8.1.7",
     "shell-quote": ">=1.11.0"
   },
   "dependencies": {
