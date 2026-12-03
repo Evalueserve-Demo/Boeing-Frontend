@@ -33,23 +33,23 @@ describe("dashboard AWS endpoint selection", () => {
     mocks.request.mockResolvedValue({ totals: { mails: 42 } });
   });
 
-  it("Latest calls /api/latest and returns backend JSON", async () => {
+  it("Latest calls /metrics/latest and returns backend JSON", async () => {
     const response = await get("latest");
-    expect(mocks.request).toHaveBeenCalledExactlyOnceWith("/api/latest");
+    expect(mocks.request).toHaveBeenCalledExactlyOnceWith("/metrics/latest");
     expect(await response.json()).toEqual({ totals: { mails: 42 } });
     expect(response.headers.get("X-Data-Source")).toBe("backend");
   });
 
-  it("All calls /api/summary rather than returning sample data", async () => {
+  it("All calls /metrics/summary rather than returning sample data", async () => {
     const response = await get("all");
-    expect(mocks.request).toHaveBeenCalledExactlyOnceWith("/api/summary");
+    expect(mocks.request).toHaveBeenCalledExactlyOnceWith("/metrics/summary");
     expect(await response.json()).toEqual({ totals: { mails: 42 } });
     expect(response.headers.get("X-Data-Source")).toBe("backend");
   });
 
   it("unknown ranges cannot select an arbitrary backend path", async () => {
     await get("/private");
-    expect(mocks.request).toHaveBeenCalledExactlyOnceWith("/api/latest");
+    expect(mocks.request).toHaveBeenCalledExactlyOnceWith("/metrics/latest");
   });
 
   it.each(["latest", "all"])("keeps range-specific sample fallback for %s when unconfigured", async (range) => {

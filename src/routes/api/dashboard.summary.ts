@@ -4,7 +4,7 @@ import fallback from "@/mocks/data/dashboard-summary.json";
 import allFallback from "@/mocks/data/dashboard-all.json";
 
 // Fixed allowlisted paths: this route is not a general proxy.
-const BACKEND_PATHS = { latest: "/api/latest", all: "/api/summary" } as const;
+const BACKEND_PATHS = { latest: "/metrics/latest", all: "/metrics/summary" } as const;
 const query = z.object({ range: z.enum(["latest", "all"]).catch("latest") });
 
 export const Route = createFileRoute("/api/dashboard/summary")({
